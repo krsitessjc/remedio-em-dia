@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remédio em Dia — Angelo & Cristina</title>
+<meta name="theme-color" content="#0f766e">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--teal:#0f766e;--teal2:#14b8a6;--bg:#f0fdf9;--card:#fff;--ink:#134e4a;--mut:#5f7a76;--amber:#f59e0b;--red:#dc2626;--pink:#db2777;--blue:#2563eb;--radius:20px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#ccfbf1,#f0fdf9 40%,#fdf2f8);color:var(--ink);min-height:100vh;padding-bottom:96px}
+header{background:linear-gradient(135deg,var(--teal),#0d9488 55%,var(--teal2));color:#fff;padding:26px 20px 54px;border-radius:0 0 32px 32px;box-shadow:0 10px 30px rgba(15,118,110,.35)}
+header h1{font-size:28px;letter-spacing:-.5px}
+header p{opacity:.92;margin-top:4px;font-size:15px}
+.clock{font-size:44px;font-weight:800;margin-top:14px;font-variant-numeric:tabular-nums}
+.date{opacity:.9;font-size:14px;text-transform:capitalize}
+.wrap{max-width:640px;margin:-34px auto 0;padding:0 16px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:0 6px 24px rgba(19,78,74,.10);padding:18px;margin-bottom:16px}
+.profiles{display:flex;gap:12px}
+.profile{flex:1;border:3px solid transparent;border-radius:18px;padding:16px 10px;text-align:center;cursor:pointer;background:#f8fafc;transition:.2s}
+.profile .ava{width:58px;height:58px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff}
+.profile b{font-size:17px}
+.profile small{display:block;color:var(--mut);margin-top:2px}
+.profile.on{border-color:var(--teal2);background:#f0fdfa;transform:translateY(-2px)}
+.ring{display:flex;align-items:center;gap:16px}
+.ring svg{transform:rotate(-90deg)}
+.ring .big{font-size:26px;font-weight:800}
+.muted{color:var(--mut);font-size:14px}
+h2{font-size:18px;margin-bottom:12px}
+.dose{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:#f8fafc;margin-bottom:10px;border-left:6px solid #cbd5e1}
+.dose.due{border-left-color:var(--amber);background:#fffbeb;animation:pulse 1.6s infinite}
+.dose.late{border-left-color:var(--red);background:#fef2f2;animation:pulse 1.2s infinite}
+.dose.done{border-left-color:var(--teal2);opacity:.75}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.0)}50%{box-shadow:0 0 0 6px rgba(245,158,11,.18)}}
+.pill{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;flex:none}
+.dose .info{flex:1;min-width:0}
+.dose .info b{font-size:16px;display:block}
+.dose .info span{font-size:13px;color:var(--mut)}
+.dose .time{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.btn{border:0;border-radius:14px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer;background:var(--teal);color:#fff}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#e2e8f0;color:var(--ink)}
+.btn.small{padding:9px 12px;font-size:13px;border-radius:11px}
+.btn.danger{background:#fee2e2;color:var(--red)}
+.fab{position:fixed;right:20px;bottom:24px;width:64px;height:64px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;font-size:32px;box-shadow:0 10px 26px rgba(15,118,110,.45);cursor:pointer;z-index:20}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);display:flex;justify-content:space-around;padding:10px 0 calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(19,78,74,.12);z-index:15}
+nav button{background:none;border:0;font-size:12px;color:var(--mut);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600}
+nav button span{font-size:22px}
+nav button.on{color:var(--teal)}
+dialog{border:0;border-radius:24px;padding:0;width:min(94vw,480px);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(19,78,74,.45)}
+.form{padding:22px}
+.form h2{margin-bottom:16px}
+label{font-size:13px;font-weight:700;color:var(--mut);display:block;margin:12px 0 5px}
+input,select{width:100%;padding:13px;border:2px solid #e2e8f0;border-radius:13px;font-size:16px;background:#f8fafc;color:var(--ink)}
+input:focus,select:focus{outline:0;border-color:var(--teal2)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.times{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{background:#ccfbf1;color:var(--teal);font-weight:700;border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer;border:0}
+.colors{display:flex;gap:10px;margin-top:6px}
+.colors button{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.colors button.on{border-color:var(--ink)}
+.banner{position:fixed;top:14px;left:14px;right:14px;max-width:612px;margin:auto;background:linear-gradient(135deg,#b45309,var(--amber));color:#fff;border-radius:18px;padding:16px;z-index:50;box-shadow:0 14px 34px rgba(180,83,9,.45);display:none}
+.banner.show{display:block;animation:drop .35s}
+@keyframes drop{from{transform:translateY(-24px);opacity:0}}
+.banner b{font-size:17px}
+.banner .row{margin-top:12px}
+.banner .btn{background:#fff;color:#92400e}
+.hist{display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid #f1f5f9;font-size:14px}
+.empty{text-align:center;color:var(--mut);padding:26px 10px;font-size:15px}
+.empty .em{font-size:44px;display:block;margin-bottom:8px}
+.med{display:flex;align-items:center;gap:14px;padding:14px;background:#f8fafc;border-radius:16px;margin-bottom:10px}
+.med .info{flex:1}.med .info b{display:block}.med .info span{font-size:13px;color:var(--mut)}
+.tag{display:inline-block;background:#e0f2fe;color:#0369a1;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;margin-right:4px}
+.hidden{display:none}
+.toast{position:fixed;bottom:104px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;z-index:60;display:none;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+<header>
+  <h1>💊 Remédio em Dia</h1>
+  <p>Cuidando do Angelo e da Cristina, dose a dose.</p>
+  <div class="clock" id="clock">--:--</div>
+  <div class="date" id="date"></div>
+</header>
+
+<div class="banner" id="banner">
+  <b id="bannerTitle">Hora do remédio!</b>
+  <div id="bannerText"></div>
+  <div class="row">
+    <button class="btn" id="bannerTake">✅ Tomei agora</button>
+    <button class="btn ghost" id="bannerSnooze">Lembrar em 10 min</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <div class="profiles" id="profiles"></div>
+  </div>
+
+  <section id="tab-hoje">
+    <div class="card">
+      <div class="ring">
+        <svg width="86" height="86"><circle cx="43" cy="43" r="36" fill="none" stroke="#e2e8f0" stroke-width="10"/><circle id="ringFg" cx="43" cy="43" r="36" fill="none" stroke="#14b8a6" stroke-width="10" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226"/></svg>
+        <div><div class="big" id="progressTxt">0 de 0 doses</div><div class="muted" id="progressSub">Cadastre os medicamentos para começar.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 id="todayTitle">Doses de hoje</h2>
+      <div id="doses"></div>
+    </div>
+  </section>
+
+  <section id="tab-meds" class="hidden">
+    <div class="card">
+      <h2>Medicamentos cadastrados</h2>
+      <div id="medList"></div>
+      <button class="btn" style="width:100%" onclick="openForm()">➕ Cadastrar medicamento</button>
+    </div>
+  </section>
+
+  <section id="tab-hist" class="hidden">
+    <div class="card">
+      <h2>Histórico de registros</h2>
+      <div id="histList"></div>
+    </div>
+  </section>
+
+  <div class="card">
+    <h2>🔔 Lembretes</h2>
+    <p class="muted" id="notifStatus">Ative as notificações para ser lembrado a cada 10 minutos até marcar como tomado. Mantenha esta página aberta ou instalada na tela inicial.</p>
+    <button class="btn" style="width:100%;margin-top:12px" id="notifBtn" onclick="enableNotif()">Ativar notificações</button>
+  </div>
+</div>
+
+<button class="fab" onclick="openForm()" title="Novo medicamento">+</button>
+<nav>
+  <button class="on" data-tab="hoje" onclick="showTab('hoje',this)"><span>🏠</span>Hoje</button>
+  <button data-tab="meds" onclick="showTab('meds',this)"><span>💊</span>Remédios</button>
+  <button data-tab="hist" onclick="showTab('hist',this)"><span>🕘</span>Histórico</button>
+</nav>
+
+<dialog id="dlg">
+  <form class="form" method="dialog" onsubmit="saveMed(event)">
+    <h2 id="formTitle">Novo medicamento</h2>
+    <label>Para quem?</label>
+    <select id="fPerson"><option value="angelo">Angelo</option><option value="cristina">Cristina</option></select>
+    <label>Nome do medicamento</label>
+    <input id="fName" required placeholder="Ex.: Metformina">
+    <div class="row">
+      <div><label>Dose</label><input id="fDose" placeholder="Ex.: 850 mg"></div>
+      <div><label>Quantidade</label><input id="fQty" placeholder="Ex.: 1 comprimido"></div>
+    </div>
+    <label>Horários (toque para remover)</label>
+    <div class="times" id="fTimes"></div>
+    <div class="row" style="margin-top:8px">
+      <input type="time" id="fTimeAdd">
+      <button type="button" class="btn ghost" onclick="addTime()">Adicionar horário</button>
+    </div>
+    <label>Cor do cartão</label>
+    <div class="colors" id="fColors"></div>
+    <label>Observação</label>
+    <input id="fNote" placeholder="Ex.: tomar junto com o café da manhã">
+    <div class="row" style="margin-top:20px">
+      <button type="button" class="btn ghost" onclick="dlg.close()">Cancelar</button>
+      <button class="btn" type="submit">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PEOPLE={angelo:{name:'Angelo',emoji:'🧔',color:'#2563eb'},cristina:{name:'Cristina',emoji:'👩',color:'#db2777'}};
+const COLORS=['#0f766e','#2563eb','#db2777','#f59e0b','#7c3aed','#dc2626','#0891b2'];
+let db=JSON.parse(localStorage.getItem('remedio-em-dia')||'{"meds":[],"logs":[]}');
+let person=localStorage.getItem('remedio-person')||'angelo';
+let editing=null,formTimes=[],formColor=COLORS[0],snoozed={};
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+const nowHM=()=>new Date().toTimeString().slice(0,5);
+function save(){localStorage.setItem('remedio-em-dia',JSON.stringify(db))}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function showTab(t,btn){['hoje','meds','hist'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===btn));render()}
+function dosesToday(p){const out=[];db.meds.filter(m=>m.person===p).forEach(m=>m.times.forEach(time=>out.push({med:m,time})));return out.sort((a,b)=>a.time.localeCompare(b.time))}
+function logFor(medId,time){return db.logs.find(l=>l.medId===medId&&l.date===today()&&l.scheduled===time)}
+function renderProfiles(){
+  $('profiles').innerHTML=Object.entries(PEOPLE).map(([k,p])=>{
+    const ds=dosesToday(k),done=ds.filter(d=>logFor(d.med.id,d.time)).length;
+    return `<div class="profile ${person===k?'on':''}" onclick="person='${k}';localStorage.setItem('remedio-person','${k}');render()">
+      <div class="ava" style="background:${p.color}">${p.emoji}</div><b>${p.name}</b>
+      <small>${ds.length?done+' de '+ds.length+' doses hoje':'sem doses hoje'}</small></div>`}).join('');
+}
+function render(){
+  renderProfiles();
+  const ds=dosesToday(person),done=ds.filter(d=>logFor(d.med.id,d.time));
+  $('todayTitle').textContent='Doses de hoje — '+PEOPLE[person].name;
+  $('progressTxt').textContent=done.length+' de '+ds.length+' doses';
+  $('progressSub').textContent=!ds.length?'Cadastre os medicamentos para começar.':done.length===ds.length?'🎉 Tudo tomado por hoje. Parabéns!':'Faltam '+(ds.length-done.length)+' dose(s) hoje.';
+  $('ringFg').style.strokeDashoffset=ds.length?226-(226*done.length/ds.length):226;
+  $('doses').innerHTML=ds.length?ds.map(d=>{
+    const log=logFor(d.med.id,d.time),late=!log&&d.time<nowHM(),due=!log&&d.time===nowHM();
+    return `<div class="dose ${log?'done':late?'late':due?'due':''}">
+      <div class="pill" style="background:${d.med.color}">💊</div>
+      <div class="info"><b>${d.med.name} ${d.med.dose||''}</b><span>${d.med.qty||''}${d.med.note?' • '+d.med.note:''}</span>
+      ${log?`<span>✅ Tomado às ${log.takenAt}</span>`:late?'<span>⚠️ Atrasado</span>':''}</div>
+      <div class="time">${d.time}</div>
+      ${log?`<button class="btn ghost small" onclick="undo('${d.med.id}','${d.time}')">Desfazer</button>`
+           :`<button class="btn small" onclick="take('${d.med.id}','${d.time}')">Tomei</button>`}
+    </div>`}).join('')
+    :'<div class="empty"><span class="em">🌿</span>Nenhum medicamento cadastrado ainda.<br>Toque no botão + para cadastrar o primeiro.</div>';
+  const meds=db.meds.filter(m=>m.person===person);
+  $('medList').innerHTML=meds.length?meds.map(m=>`<div class="med">
+    <div class="pill" style="background:${m.color}">💊</div>
+    <div class="info"><b>${m.name} ${m.dose||''}</b><span>${m.qty||''}</span><br>${m.times.map(t=>`<span class="tag">🕐 ${t}</span>`).join('')}</div>
+    <button class="btn ghost small" onclick="openForm('${m.id}')">Editar</button>
+    <button class="btn danger small" onclick="delMed('${m.id}')">Excluir</button></div>`).join('')
+    :'<div class="empty"><span class="em">💊</span>Nenhum medicamento de '+PEOPLE[person].name+' ainda.</div>';
+  const logs=[...db.logs].sort((a,b)=>(b.date+b.takenAt).localeCompare(a.date+a.takenAt)).slice(0,60);
+  $('histList').innerHTML=logs.length?logs.map(l=>{const m=db.meds.find(x=>x.id===l.medId);
+    return `<div class="hist"><span>${PEOPLE[l.person].emoji} <b>${m?m.name:'(removido)'}</b> — previsto ${l.scheduled}</span><span>${l.date.split('-').reverse().join('/')} às <b>${l.takenAt}</b></span></div>`}).join('')
+    :'<div class="empty"><span class="em">🕘</span>Nenhum registro ainda.</div>';
+  updateNotifStatus();
+}
+function take(medId,time){
+  if(logFor(medId,time))return;
+  const med=db.meds.find(m=>m.id===medId);
+  db.logs.push({medId,person:med.person,date:today(),scheduled:time,takenAt:nowHM()});
+  save();hideBanner();render();toast('✅ Registrado às '+nowHM()+'. Muito bem, '+PEOPLE[med.person].name+'!');
+}
+function undo(medId,time){db.logs=db.logs.filter(l=>!(l.medId===medId&&l.date===today()&&l.scheduled===time));save();render()}
+function delMed(id){if(!confirm('Excluir este medicamento?'))return;db.meds=db.meds.filter(m=>m.id!==id);save();render();toast('Medicamento excluído.')}
+function openForm(id){
+  editing=id||null;const m=id?db.meds.find(x=>x.id===id):null;
+  $('formTitle').textContent=m?'Editar medicamento':'Novo medicamento';
+  $('fPerson').value=m?m.person:person;$('fName').value=m?m.name:'';$('fDose').value=m?m.dose||'':'';
+  $('fQty').value=m?m.qty||'1 comprimido':'';$('fNote').value=m?m.note||'':'';
+  formTimes=m?[...m.times]:['08:00'];formColor=m?m.color:COLORS[0];
+  renderFormTimes();renderColors();dlg.showModal();
+}
+function renderFormTimes(){$('fTimes').innerHTML=formTimes.map((t,i)=>`<button type="button" class="chip" onclick="formTimes.splice(${i},1);renderFormTimes()">🕐 ${t} ✕</button>`).join('')||'<span class="muted">Nenhum horário</span>'}
+function addTime(){const v=$('fTimeAdd').value;if(v&&!formTimes.includes(v)){formTimes.push(v);formTimes.sort();renderFormTimes()}}
+function renderColors(){$('fColors').innerHTML=COLORS.map(c=>`<button type="button" style="background:${c}" class="${formColor===c?'on':''}" onclick="formColor='${c}';renderColors()"></button>`).join('')}
+function saveMed(e){
+  e.preventDefault();
+  if(!formTimes.length){alert('Adicione pelo menos um horário.');return}
+  const data={person:$('fPerson').value,name:$('fName').value.trim(),dose:$('fDose').value.trim(),qty:$('fQty').value.trim(),note:$('fNote').value.trim(),times:[...formTimes],color:formColor};
+  if(editing)Object.assign(db.meds.find(m=>m.id===editing),data);
+  else db.meds.push({id:Date.now().toString(36),...data});
+  person=data.person;save();dlg.close();render();toast('💊 Medicamento salvo!');
+}
+/* Lembretes a cada 10 minutos até marcar como tomado */
+let currentAlert=null;
+function pendingDoses(){
+  const out=[];
+  Object.keys(PEOPLE).forEach(p=>dosesToday(p).forEach(d=>{
+    if(d.time<=nowHM()&&!logFor(d.med.id,d.time))out.push({person:p,...d});
+  }));
+  return out;
+}
+function beep(){try{const ctx=new(window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(t=>{const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=.15;o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+.2)})}catch(e){}}
+function notify(title,body){
+  if('Notification' in window&&Notification.permission==='granted'){
+    try{new Notification(title,{body,icon:'',tag:'remedio',renotify:true})}catch(e){}
+  }
+  if(navigator.vibrate)navigator.vibrate([300,150,300,150,500]);
+  beep();
+}
+function checkReminders(force){
+  const pend=pendingDoses().filter(d=>!snoozed[d.med.id+d.time]||Date.now()>snoozed[d.med.id+d.time]);
+  if(!pend.length){hideBanner();return}
+  const d=pend[0];currentAlert=d;
+  $('bannerTitle').textContent='⏰ Hora do remédio, '+PEOPLE[d.person].name+'!';
+  $('bannerText').textContent=d.med.name+' '+(d.med.dose||'')+' — '+(d.med.qty||'')+' (previsto para '+d.time+')'+(pend.length>1?' • e mais '+(pend.length-1)+' dose(s) pendente(s)':'');
+  $('banner').classList.add('show');
+  notify('⏰ Hora do remédio, '+PEOPLE[d.person].name+'!',d.med.name+' '+(d.med.dose||'')+' — toque para marcar como tomado.');
+}
+function hideBanner(){$('banner').classList.remove('show');currentAlert=null}
+$('bannerTake').onclick=()=>{if(currentAlert)take(currentAlert.med.id,currentAlert.time);setTimeout(()=>checkReminders(true),400)};
+$('bannerSnooze').onclick=()=>{if(currentAlert)snoozed[currentAlert.med.id+currentAlert.time]=Date.now()+10*60*1000;hideBanner();toast('🔔 Lembro de novo em 10 minutos.')};
+function enableNotif(){
+  if(!('Notification' in window)){toast('Este navegador não suporta notificações.');return}
+  Notification.requestPermission().then(()=>{updateNotifStatus();if(Notification.permission==='granted')notify('💊 Remédio em Dia','Notificações ativadas. Vou lembrar a cada 10 minutos até marcar como tomado.')});
+}
+function updateNotifStatus(){
+  const ok='Notification' in window&&Notification.permission==='granted';
+  $('notifBtn').textContent=ok?'✅ Notificações ativadas':'Ativar notificações';
+  $('notifStatus').textContent=ok?'Lembretes ativos: aviso no horário e repito a cada 10 minutos até marcar como tomado. Mantenha a página aberta ou instalada na tela inicial.':'Ative as notificações para ser lembrado a cada 10 minutos até marcar como tomado. Mantenha esta página aberta ou instalada na tela inicial.';
+}
+function tick(){
+  const n=new Date();
+  $('clock').textContent=n.toTimeString().slice(0,5);
+  $('date').textContent=n.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+}
+tick();render();checkReminders();
+setInterval(tick,20000);
+setInterval(()=>{render();checkReminders()},60000);          /* confere a cada minuto */
+setInterval(()=>{if(pendingDoses().length)checkReminders(true)},10*60*1000); /* repete a cada 10 min */
+</script>
+</body>
+</html>
