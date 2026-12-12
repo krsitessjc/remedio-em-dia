@@ -321,7 +321,7 @@ async function loadRemote(){
 function remote(fn){fn().catch(e=>console.warn('sync',e))}
 
 /* Lembretes a cada 10 minutos até marcar como tomado */
-let currentAlert=null;
+let currentAlert=null,lastNotifyAt=0;
 function pendingDoses(){
   /* Só avisa da hora marcada até 2h depois. Dose cadastrada depois do
      horário de hoje só começa a avisar amanhã. */
@@ -352,6 +352,8 @@ function checkReminders(force){
   $('bannerTitle').textContent='⏰ Hora do remédio, '+PEOPLE[d.person].name+'!';
   $('bannerText').textContent=d.med.name+' '+(d.med.dose||'')+' — '+(d.med.qty||'')+' (previsto para '+d.time+')'+(pend.length>1?' • e mais '+(pend.length-1)+' dose(s) pendente(s)':'');
   $('banner').classList.add('show');
+  if(Date.now()-lastNotifyAt<10*60*1000&&!force)return;
+  lastNotifyAt=Date.now();
   notify('⏰ Hora do remédio, '+PEOPLE[d.person].name+'!',d.med.name+' '+(d.med.dose||'')+' — toque para marcar como tomado.');
 }
 function hideBanner(){$('banner').classList.remove('show');currentAlert=null}
