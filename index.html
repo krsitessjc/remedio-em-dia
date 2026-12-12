@@ -312,7 +312,7 @@ async function loadRemote(){
       sb('remedio_registros?select=*&order=created_at.desc&limit=300'),
       sb('remedio_grupos?select=*&limit=1')]);
     if(people&&people.length)db.people=people.map(p=>({id:p.id,name:p.name,emoji:p.emoji||'👤',color:p.color||'#0f766e'}));
-    if(meds)db.meds=meds.map(m=>({id:m.id,person:m.person,name:m.name,dose:m.dose,qty:m.qty,note:m.note,times:m.times||[],color:m.color||'#0f766e'}));
+    if(meds)db.meds=meds.map(m=>({id:m.id,person:m.person,name:m.name,dose:m.dose,qty:m.qty,note:m.note,times:m.times||[],color:m.color||'#0f766e',createdAt:m.created_at}));
     if(logs)db.logs=logs.map(l=>({medId:l.med_id,person:l.person,date:l.date,scheduled:l.scheduled,takenAt:l.taken_at}));
     if(groups&&groups.length)db.groupName=groups[0].name;
     syncPeople();localStorage.setItem('remedio-em-dia',JSON.stringify(db));render();checkReminders();
@@ -323,9 +323,17 @@ function remote(fn){fn().catch(e=>console.warn('sync',e))}
 /* Lembretes a cada 10 minutos até marcar como tomado */
 let currentAlert=null;
 function pendingDoses(){
-  const out=[];
+  /* Só avisa da hora marcada até 2h depois. Dose cadastrada depois do
+     horário de hoje só começa a avisar amanhã. */
+  const out=[],now=new Date();
   Object.keys(PEOPLE).forEach(p=>dosesToday(p).forEach(d=>{
-    if(d.time<=nowHM()&&!logFor(d.med.id,d.time))out.push({person:p,...d});
+    if(logFor(d.med.id,d.time))return;
+    const [h,m]=d.time.split(':').map(Number);
+    const sched=new Date(now);sched.setHours(h,m,0,0);
+    const diffMin=(now-sched)/60000;
+    if(diffMin<0||diffMin>120)return;
+    if(d.med.createdAt&&new Date(d.med.createdAt)>sched)return;
+    out.push({person:p,...d});
   }));
   return out;
 }
