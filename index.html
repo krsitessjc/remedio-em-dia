@@ -199,7 +199,7 @@ let person=localStorage.getItem('remedio-person')||'angelo';
 syncPeople();
 let editing=null,formTimes=[],formColor=COLORS[0],snoozed={};
 const $=id=>document.getElementById(id);
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const nowHM=()=>new Date().toTimeString().slice(0,5);
 function save(){localStorage.setItem('remedio-em-dia',JSON.stringify(db))}
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
